@@ -8,5 +8,20 @@
     "class": "APSC101",
     "percentage": 77.0,
     "weight": 15
+  },
+  {
+    "class": "APSC102",
+    "percentage": 98.0,
+    "weight": 2
+  },
+  {
+    "class": "APSC102",
+    "percentage": 80.0,
+    "weight": 2
+  },
+  {
+    "class": "APSC102",
+    "percentage": 50.0,
+    "weight": 60
   }
 ]

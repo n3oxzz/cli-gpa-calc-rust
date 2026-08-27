@@ -1,4 +1,4 @@
-use clap::{Parser, Subcommand};
+use clap::{Command, Parser, Subcommand};
 use serde::{Serialize, Deserialize};
 
 #[derive(Parser)]
@@ -60,10 +60,9 @@ fn calculate_gpa(class: &str, grades: &Vec<Grade>) -> f64{
 
     if total_weight == 0.0 {0.0} else {weighted_sum/total_weight}
 }
-fn main() {
-    let cli = Cli::parse();
 
-    match cli.command {
+fn run_command(command: Commands){
+    match command {
         Commands::GradeEntry {class, percentage, weight} => {
             save_grade(class, percentage, weight);
             println!("Grade {} weighted at {}% was added.", percentage, weight);
@@ -80,7 +79,6 @@ fn main() {
                     println!(" {}", grade)
                 }
             }
-            
 
             },
         Commands::CurrentGrade {class} => {
@@ -89,5 +87,32 @@ fn main() {
         }
         _ => println!("Not yet functionable"),
     }
-    
+
+    }
+
+fn main() {
+    // let cli = Cli::parse();
+
+    loop {
+        print!("gpa-calc >> ");
+        std::io::Write::flush(&mut std::io::stdout()).unwrap();
+
+        let mut input = String::new();
+
+        std::io::stdin().read_line(&mut input).unwrap();
+        let input = input.trim();
+
+        if input == "exit" || input == "quit"{
+            break;
+    }
+        let words = std::iter::once("gpa-calc").chain(input.split_whitespace());
+
+
+        match Cli::try_parse_from(words) {
+            Ok(cli) => run_command(cli.command),
+            Err(e) => println!("{e}")
+        }
+
+
+    }
 }
